@@ -273,17 +273,28 @@ Avoid `npm unpublish`. It only works within a limited window, the version number
 
 ## Publishing the next release candidate
 
-1. Add your changes to `CHANGELOG.md`, under a heading for the new version, such as `1.0.0-rc.3`.
-2. Commit them, then run:
+1. In `CHANGELOG.md`, add a heading for the next version, such as `## 1.0.0-rc.4`, and list your changes under it.
+2. Commit and push everything, then run:
 
    ```powershell
-   npm run version:rc
-   git push --follow-tags
-   npm publish --tag next
-   npm dist-tag add @pravalabs/ui@<new version> latest
+   npm run release:rc
    ```
 
-   `npm run version:rc` moves `1.0.0-rc.2` to `1.0.0-rc.3`. Like every version script, it updates `package.json`, commits it, and creates the git tag, so your working tree must be committed first. The README tells people to run plain `npm i @pravalabs/ui`, which installs the `latest` tag, so `npm dist-tag add` moves `latest` to the new release candidate too.
+The script stops with a clear message if anything is wrong. It does this, in order:
+
+| Step         | What happens                                                                                                                     |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| Preflight    | Checks you're on `main`, everything is committed and pulled, you're logged in to npm, and `CHANGELOG.md` has the new heading.    |
+| Checks       | Runs `typecheck`, `lint`, `test`, `build`, `test:package`, and `test:e2e`.                                                       |
+| Version      | Runs `npm version prerelease --preid rc`, which commits `package.json` and creates the git tag, such as `v1.0.0-rc.4`, locally.  |
+| Rehearsal    | Runs `npm publish --dry-run --tag next`.                                                                                         |
+| **Asks you** | `Publish …? (y/N)`. Answer anything but `y`, and it removes the local commit and tag, so nothing changes.                        |
+| Push         | `git push --follow-tags origin main`                                                                                             |
+| Publish      | `npm publish --tag next`, which asks for your 2FA.                                                                               |
+| `latest`     | `npm dist-tag add @pravalabs/ui@<version> latest`, because the README's `npm i @pravalabs/ui` installs `latest`.                 |
+| Release      | Prints a GitHub link with the tag, title, pre-release box, and changelog notes filled in. Open it and click **Publish release**. |
+
+If a step after "Asks you" fails, the script prints the command to run once you've fixed the problem. Run only that command and the ones after it, not the whole script again, because the version was already bumped.
 
 ## Version scripts
 
