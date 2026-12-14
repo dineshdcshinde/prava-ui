@@ -6,6 +6,8 @@ Accessible, responsive React components that look finished the moment you instal
 [![license: MIT](https://img.shields.io/npm/l/@pravalabs/ui)](./LICENSE)
 [![CI](https://github.com/dineshdcshinde/prava-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/dineshdcshinde/prava-ui/actions/workflows/ci.yml)
 
+**[Browse the component guide →](https://prava-ui.netlify.app/)**
+
 
 ## Why Prava UI
 
