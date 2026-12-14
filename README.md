@@ -6,7 +6,6 @@ Accessible, responsive React components that look finished the moment you instal
 [![license: MIT](https://img.shields.io/npm/l/@pravalabs/ui)](./LICENSE)
 [![CI](https://github.com/dineshdcshinde/prava-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/dineshdcshinde/prava-ui/actions/workflows/ci.yml)
 
-> **Release candidate.** The API is close to final, but it can still change before `1.0.0`. Please try it and [report what you find](https://github.com/dineshdcshinde/prava-ui/issues).
 
 ## Why Prava UI
 
@@ -466,7 +465,7 @@ Prava UI's styles sit in a cascade layer, so your values win whatever the import
 
 ## Documentation
 
-Every component has live examples and an API reference in Storybook. A hosted version isn't available yet, so run it locally:
+Browse the component guide at [prava-ui.netlify.app](https://prava-ui.netlify.app/), or run Storybook locally:
 
 ```sh
 git clone https://github.com/dineshdcshinde/prava-ui.git

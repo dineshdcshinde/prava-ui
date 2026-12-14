@@ -1,6 +1,37 @@
 # Changelog
 
-Notable changes to Prava UI. This project follows [semantic versioning](https://semver.org/) from `1.0.0` onwards. Release candidates can still include breaking changes.
+Notable changes to Prava UI. This project follows [semantic versioning](https://semver.org/) from `1.0.0` onwards. Pre-release versions (beta, rc) can still include breaking changes.
+
+## 1.0.0
+
+The first stable release of Prava UI.
+
+### Added
+
+- All 28 V1 components: Button, Badge, Avatar, Card, Separator, Spinner, Skeleton, Progress, Input, Textarea, Label, FormField, Checkbox, RadioGroup, Switch, Select, Alert, Dialog, Drawer, Popover, Tooltip, DropdownMenu, Tabs, Accordion, Toast, Container, Stack, and Grid.
+- `PravaProvider` for theme, direction, locale, and built-in messages.
+- Compiled CSS — no Tailwind setup required in consumer apps.
+- Full keyboard navigation and WCAG 2.2 AA accessibility on every component.
+- RTL support via CSS logical properties and `PravaProvider`.
+- react-hook-form integration via the `field` prop on all form controls.
+
+## 2.0.0-beta.1
+
+_Unreleased — add your notes here before running `npm run release:beta`._
+
+## 2.0.0-beta.0
+
+The first public beta of Prava UI V2.
+
+### Changed
+
+- Version line moves from `1.0.0-rc` to `2.0.0-beta` to reflect the V2 development cycle.
+- npm dist-tag changed from `next` to `beta`; install with `npm install @pravalabs/ui@beta`.
+
+### Known limits
+
+- V2 scaffold is in progress; API surface may change before `2.0.0`.
+- See `docs/V1-PROGRESS.md` for open items carried forward.
 
 ## 1.0.0-rc.3
 
