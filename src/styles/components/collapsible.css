@@ -1,0 +1,26 @@
+@reference 'tailwindcss';
+
+@layer prava.components {
+  .prava-collapsible { @apply min-w-0; }
+
+  /* Height animation via grid-template-rows — same trick as Accordion */
+  .prava-collapsible__content {
+    @apply grid overflow-hidden;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows var(--prava-duration-fast) var(--prava-ease-standard),
+      visibility var(--prava-duration-fast) allow-discrete;
+  }
+  .prava-collapsible__content[data-open] {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+  .prava-collapsible__inner {
+    @apply min-h-0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .prava-collapsible__content { transition: none; }
+  }
+}

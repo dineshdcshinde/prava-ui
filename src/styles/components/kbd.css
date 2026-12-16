@@ -1,0 +1,20 @@
+@reference 'tailwindcss';
+
+@layer prava.components {
+  .prava-kbd {
+    @apply inline-flex items-center justify-center rounded border border-(--prava-color-border);
+    background: var(--prava-color-surface-raised);
+    box-shadow: var(--prava-shadow-control);
+    font-family: ui-monospace, monospace;
+    font-size: var(--prava-font-size-2);
+    line-height: 1;
+    padding: 0.2em 0.45em;
+    white-space: nowrap;
+    color: var(--prava-color-text);
+    border-radius: var(--prava-radius-sm);
+  }
+  .prava-kbd[data-size="sm"] {
+    font-size: var(--prava-font-size-1);
+    padding: 0.15em 0.35em;
+  }
+}

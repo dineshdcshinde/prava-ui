@@ -1,0 +1,51 @@
+@reference 'tailwindcss';
+
+@layer prava.components {
+  .prava-button-group {
+    @apply inline-flex items-stretch;
+  }
+  .prava-button-group[data-orientation="vertical"] {
+    @apply flex-col;
+  }
+
+  /* Collapse inner borders and radius so buttons form one unit */
+  .prava-button-group > * {
+    border-radius: 0 !important;
+    position: relative;
+  }
+
+  /* Horizontal: collapse right borders except the last */
+  .prava-button-group[data-orientation="horizontal"] > *:not(:last-child) {
+    margin-inline-end: calc(var(--prava-stroke) * -1);
+  }
+  /* Vertical: collapse bottom borders except the last */
+  .prava-button-group[data-orientation="vertical"] > *:not(:last-child) {
+    margin-block-end: calc(var(--prava-stroke) * -1);
+  }
+
+  /* Rounded corners only on outer edges */
+  .prava-button-group[data-orientation="horizontal"] > :first-child {
+    border-start-start-radius: var(--prava-radius-control) !important;
+    border-end-start-radius: var(--prava-radius-control) !important;
+  }
+  .prava-button-group[data-orientation="horizontal"] > :last-child {
+    border-start-end-radius: var(--prava-radius-control) !important;
+    border-end-end-radius: var(--prava-radius-control) !important;
+  }
+  .prava-button-group[data-orientation="vertical"] > :first-child {
+    border-start-start-radius: var(--prava-radius-control) !important;
+    border-start-end-radius: var(--prava-radius-control) !important;
+  }
+  .prava-button-group[data-orientation="vertical"] > :last-child {
+    border-end-start-radius: var(--prava-radius-control) !important;
+    border-end-end-radius: var(--prava-radius-control) !important;
+  }
+
+  /* Raise focused button above its neighbours so focus ring isn't clipped */
+  .prava-button-group > *:focus-visible {
+    z-index: 1;
+  }
+  .prava-button-group > [aria-pressed="true"] {
+    z-index: 1;
+  }
+}

@@ -1,0 +1,58 @@
+@reference 'tailwindcss';
+
+@layer prava.components {
+  .prava-alert-dialog {
+    /* Reuse dialog base styles */
+    @apply border-0 p-0 m-auto;
+    max-width: min(28rem, calc(100vw - 2rem));
+    border-radius: var(--prava-radius-card);
+    background: var(--prava-color-surface);
+    box-shadow: var(--prava-shadow-overlay);
+    color: var(--prava-color-text);
+    animation: prava-dialog-in var(--prava-duration-normal) var(--prava-ease-standard);
+  }
+
+  .prava-alert-dialog::backdrop {
+    background: var(--prava-color-scrim);
+    animation: prava-backdrop-in var(--prava-duration-normal) var(--prava-ease-standard);
+  }
+
+  .prava-alert-dialog[data-leaving] {
+    animation: prava-dialog-out var(--prava-duration-fast) var(--prava-ease-standard) forwards;
+  }
+  .prava-alert-dialog[data-leaving]::backdrop {
+    animation: prava-backdrop-out var(--prava-duration-fast) var(--prava-ease-standard) forwards;
+  }
+
+  .prava-alert-dialog__panel {
+    @apply flex flex-col gap-4 p-6;
+  }
+
+  .prava-alert-dialog__title {
+    @apply m-0 text-(length:--prava-font-size-5);
+    font-weight: var(--prava-font-weight-semibold);
+    line-height: var(--prava-line-height-tight);
+  }
+
+  .prava-alert-dialog__description {
+    @apply m-0 text-(--prava-color-text-muted);
+    font-size: var(--prava-font-size-3);
+    line-height: var(--prava-line-height-normal);
+  }
+
+  .prava-alert-dialog__actions {
+    @apply flex justify-end gap-3;
+  }
+
+  /* RTL: actions mirror — Cancel on the right, Confirm on the left */
+  [dir="rtl"] .prava-alert-dialog__actions {
+    flex-direction: row-reverse;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .prava-alert-dialog,
+    .prava-alert-dialog::backdrop {
+      animation: none;
+    }
+  }
+}

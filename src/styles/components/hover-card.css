@@ -1,0 +1,15 @@
+@reference 'tailwindcss';
+
+@layer prava.components {
+  .prava-hover-card {
+    @apply p-4;
+    max-width: 20rem;
+    min-width: 12rem;
+    border-radius: var(--prava-radius-card);
+    background: var(--prava-color-surface-raised);
+    box-shadow: var(--prava-shadow-overlay);
+    color: var(--prava-color-text);
+    font-size: var(--prava-font-size-3);
+    line-height: var(--prava-line-height-normal);
+  }
+}

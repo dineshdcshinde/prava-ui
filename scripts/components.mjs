@@ -39,6 +39,21 @@ export const components = [
   ["file-upload", "FileUpload"],
   ["tag", "Tag"],
   ["empty-state", "EmptyState"],
+  ["kbd", "Kbd"],
+  ["toggle", "Toggle"],
+  ["toggle-group", "ToggleGroup"],
+  ["button-group", "ButtonGroup"],
+  ["collapsible", "Collapsible"],
+  ["input-group", "InputGroup"],
+  ["scroll-area", "ScrollArea"],
+  ["alert-dialog", "AlertDialog"],
+  ["hover-card", "HoverCard"],
+  ["context-menu", "ContextMenu"],
+  ["input-otp", "InputOTP"],
+  ["carousel", "Carousel"],
+  ["menubar", "Menubar"],
+  ["navigation-menu", "NavigationMenu"],
+  ["command", "Command"],
 ].map(([name, component]) => ({ name, component }));
 
 // Controls that render labels, descriptions, or errors also load the shared field stylesheet.

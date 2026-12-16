@@ -1,0 +1,76 @@
+@reference 'tailwindcss';
+
+@layer prava.components {
+  .prava-nav-menu {
+    @apply relative;
+  }
+
+  .prava-nav-menu__list {
+    @apply flex items-center gap-1;
+  }
+
+  .prava-nav-menu__item {
+    @apply relative;
+  }
+
+  .prava-nav-menu__trigger {
+    @apply inline-flex items-center gap-1 px-3 py-2 cursor-pointer border-0;
+    background: transparent;
+    font: inherit;
+    font-size: var(--prava-font-size-3);
+    font-weight: var(--prava-font-weight-medium);
+    color: var(--prava-color-text);
+    border-radius: var(--prava-radius-control);
+    outline: var(--prava-stroke) solid transparent;
+    outline-offset: calc(var(--prava-stroke) * -1);
+    transition: background-color var(--prava-duration-fast) var(--prava-ease-standard);
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (hover: hover) {
+    .prava-nav-menu__trigger:hover {
+      background: var(--prava-color-surface-hover);
+    }
+  }
+  .prava-nav-menu__trigger:focus-visible { outline-color: var(--prava-color-focus); }
+  .prava-nav-menu__trigger[data-open] { background: var(--prava-color-primary-container); color: var(--prava-color-on-primary-container); }
+
+  .prava-nav-menu__chevron {
+    transition: rotate var(--prava-duration-fast) var(--prava-ease-standard);
+    color: var(--prava-color-text-muted);
+  }
+  .prava-nav-menu__chevron[data-open] { rotate: 180deg; }
+
+  .prava-nav-menu__content {
+    @apply absolute z-50 min-w-48 p-2;
+    inset-block-start: calc(100% + 4px);
+    inset-inline-start: 0;
+    background: var(--prava-color-surface-raised);
+    border: var(--prava-stroke) solid var(--prava-color-border);
+    border-radius: var(--prava-radius-card);
+    box-shadow: var(--prava-shadow-overlay);
+    display: none;
+    animation: prava-dialog-in var(--prava-duration-fast) var(--prava-ease-standard);
+  }
+  .prava-nav-menu__content[data-open] { display: block; }
+
+  .prava-nav-menu__link {
+    @apply block px-3 py-2 rounded no-underline;
+    font-size: var(--prava-font-size-3);
+    color: var(--prava-color-text);
+    border-radius: var(--prava-radius-sm);
+    transition: background-color var(--prava-duration-fast) var(--prava-ease-standard);
+  }
+  @media (hover: hover) {
+    .prava-nav-menu__link:hover { background: var(--prava-color-surface-hover); }
+  }
+  .prava-nav-menu__link:focus-visible {
+    outline: 2px solid var(--prava-color-focus);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .prava-nav-menu__chevron,
+    .prava-nav-menu__trigger,
+    .prava-nav-menu__content { transition: none; animation: none; }
+  }
+}

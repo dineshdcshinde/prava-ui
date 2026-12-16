@@ -1,0 +1,50 @@
+@reference 'tailwindcss';
+
+@layer prava.components {
+  .prava-input-group {
+    @apply flex items-stretch;
+    border: var(--prava-stroke) solid var(--prava-color-border);
+    border-radius: var(--prava-radius-control);
+    background: var(--prava-color-surface);
+    overflow: hidden;
+  }
+
+  /* Pass focus ring to the group when any child is focused */
+  .prava-input-group:focus-within {
+    outline: 2px solid var(--prava-color-focus);
+    outline-offset: 2px;
+  }
+
+  /* Strip default input border/radius/outline when inside a group */
+  .prava-input-group .prava-input {
+    border: none !important;
+    border-radius: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .prava-input-group__addon {
+    @apply flex items-center px-3;
+    background: var(--prava-color-surface-raised);
+    color: var(--prava-color-text-muted);
+    font-size: var(--prava-font-size-3);
+    white-space: nowrap;
+    border-inline-end: var(--prava-stroke) solid var(--prava-color-border);
+  }
+
+  /* Last addon (suffix) gets its border on the other side */
+  .prava-input-group__addon:last-child {
+    border-inline-end: none;
+    border-inline-start: var(--prava-stroke) solid var(--prava-color-border);
+  }
+
+  /* Ghost button addons — remove their own background/border */
+  .prava-input-group__addon .prava-button {
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+}

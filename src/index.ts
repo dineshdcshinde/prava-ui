@@ -140,3 +140,107 @@ export { Tag } from "./components/tag";
 export type { TagProps } from "./components/tag";
 export { EmptyState } from "./components/empty-state";
 export type { EmptyStateProps } from "./components/empty-state";
+export { Kbd } from "./components/kbd";
+export type { KbdProps } from "./components/kbd";
+export { Toggle } from "./components/toggle";
+export type { ToggleProps } from "./components/toggle";
+export { ToggleGroup, ToggleGroupItem } from "./components/toggle-group";
+export type {
+  ToggleGroupItemProps,
+  ToggleGroupProps,
+} from "./components/toggle-group";
+export { ButtonGroup } from "./components/button-group";
+export type { ButtonGroupProps } from "./components/button-group";
+export { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./components/collapsible";
+export type {
+  CollapsibleContentProps,
+  CollapsibleProps,
+  CollapsibleTriggerProps,
+} from "./components/collapsible";
+export { InputGroup, InputGroupAddon } from "./components/input-group";
+export type {
+  InputGroupAddonProps,
+  InputGroupProps,
+} from "./components/input-group";
+export { ScrollArea } from "./components/scroll-area";
+export type { ScrollAreaProps } from "./components/scroll-area";
+export { AlertDialog } from "./components/alert-dialog";
+export type { AlertDialogProps } from "./components/alert-dialog";
+export { HoverCard } from "./components/hover-card";
+export type { HoverCardProps } from "./components/hover-card";
+export { ContextMenu } from "./components/context-menu";
+export type {
+  ContextMenuAction,
+  ContextMenuGroup,
+  ContextMenuItemType,
+  ContextMenuProps,
+  ContextMenuSeparator,
+} from "./components/context-menu";
+export { InputOTP } from "./components/input-otp";
+export type { InputOTPProps } from "./components/input-otp";
+export {
+  Carousel,
+  CarouselContent,
+  CarouselDots,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "./components/carousel";
+export type {
+  CarouselContentProps,
+  CarouselItemProps,
+  CarouselNavProps,
+  CarouselProps,
+} from "./components/carousel";
+export {
+  Menubar,
+  MenubarCheckboxItem,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarSeparator,
+  MenubarShortcut,
+  MenubarTrigger,
+} from "./components/menubar";
+export type {
+  MenubarCheckboxItemProps,
+  MenubarContentProps,
+  MenubarItemProps,
+  MenubarMenuProps,
+  MenubarProps,
+  MenubarSeparatorProps,
+  MenubarShortcutProps,
+  MenubarTriggerProps,
+} from "./components/menubar";
+export {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuTrigger,
+} from "./components/navigation-menu";
+export type {
+  NavigationMenuContentProps,
+  NavigationMenuItemProps,
+  NavigationMenuLinkProps,
+  NavigationMenuProps,
+  NavigationMenuTriggerProps,
+} from "./components/navigation-menu";
+export {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandSeparator,
+} from "./components/command";
+export type {
+  CommandEmptyProps,
+  CommandGroupProps,
+  CommandInputProps,
+  CommandItemProps,
+  CommandListProps,
+  CommandProps,
+  CommandSeparatorProps,
+} from "./components/command";

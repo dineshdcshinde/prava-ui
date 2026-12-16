@@ -1,0 +1,90 @@
+@reference 'tailwindcss';
+
+@layer prava.components {
+  .prava-carousel {
+    @apply relative overflow-hidden;
+    border-radius: var(--prava-radius-card);
+  }
+
+  .prava-carousel__track {
+    @apply flex;
+    scroll-snap-type: x mandatory;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .prava-carousel__track::-webkit-scrollbar { display: none; }
+
+  .prava-carousel__track[data-orientation="vertical"] {
+    @apply flex-col;
+    scroll-snap-type: y mandatory;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .prava-carousel__item-wrapper {
+    @apply flex-none;
+    width: 100%;
+    scroll-snap-align: start;
+  }
+  .prava-carousel__track[data-orientation="vertical"] .prava-carousel__item-wrapper {
+    height: 100%;
+  }
+
+  .prava-carousel__item { @apply w-full; }
+
+  /* Navigation buttons */
+  .prava-carousel__nav {
+    @apply absolute top-1/2 -translate-y-1/2 flex items-center justify-center;
+    @apply cursor-pointer border-0;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--prava-radius-full, 9999px);
+    background: var(--prava-color-surface);
+    box-shadow: var(--prava-shadow-raised);
+    color: var(--prava-color-text);
+    z-index: 1;
+    transition: background-color var(--prava-duration-fast) var(--prava-ease-standard);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .prava-carousel__nav--prev { inset-inline-start: 0.5rem; }
+  .prava-carousel__nav--next { inset-inline-end: 0.5rem; }
+
+  @media (hover: hover) {
+    .prava-carousel__nav:not(:disabled):hover {
+      background: var(--prava-color-surface-hover);
+    }
+  }
+  .prava-carousel__nav:focus-visible {
+    outline: 2px solid var(--prava-color-focus);
+    outline-offset: 2px;
+  }
+
+  /* Dots */
+  .prava-carousel__dots {
+    @apply absolute bottom-3 flex gap-1.5;
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+  }
+  .prava-carousel__dot {
+    @apply cursor-pointer border-0 p-0;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: var(--prava-radius-full, 9999px);
+    background: var(--prava-color-border);
+    transition: background-color var(--prava-duration-fast) var(--prava-ease-standard), transform var(--prava-duration-fast) var(--prava-ease-standard);
+  }
+  .prava-carousel__dot[data-active] {
+    background: var(--prava-color-primary);
+    transform: scale(1.25);
+  }
+  .prava-carousel__dot:focus-visible {
+    outline: 2px solid var(--prava-color-focus);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .prava-carousel__track { scroll-behavior: auto; }
+    .prava-carousel__nav, .prava-carousel__dot { transition: none; }
+  }
+}

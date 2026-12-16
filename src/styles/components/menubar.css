@@ -1,0 +1,77 @@
+@reference 'tailwindcss';
+
+@layer prava.components {
+  .prava-menubar {
+    @apply inline-flex items-center gap-0.5;
+    background: var(--prava-color-surface-raised);
+    border: var(--prava-stroke) solid var(--prava-color-border);
+    border-radius: var(--prava-radius-control);
+    padding: 0.25rem;
+  }
+
+  .prava-menubar__menu {
+    @apply relative;
+  }
+
+  .prava-menubar__trigger {
+    @apply inline-flex items-center px-3 py-1.5 cursor-pointer border-0;
+    background: transparent;
+    font: inherit;
+    font-size: var(--prava-font-size-3);
+    border-radius: var(--prava-radius-sm);
+    color: var(--prava-color-text);
+    outline: var(--prava-stroke) solid transparent;
+    outline-offset: calc(var(--prava-stroke) * -1);
+    transition: background-color var(--prava-duration-fast) var(--prava-ease-standard);
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (hover: hover) {
+    .prava-menubar__trigger:not(:disabled):hover {
+      background: var(--prava-color-surface-hover);
+    }
+  }
+  .prava-menubar__trigger:focus-visible { outline-color: var(--prava-color-focus); }
+  .prava-menubar__trigger[data-open] { background: var(--prava-color-primary-container); color: var(--prava-color-on-primary-container); }
+
+  .prava-menubar__content {
+    @apply absolute z-50 min-w-40 py-1;
+    inset-inline-start: 0;
+    inset-block-start: calc(100% + 4px);
+    background: var(--prava-color-surface-raised);
+    border: var(--prava-stroke) solid var(--prava-color-border);
+    border-radius: var(--prava-radius-control);
+    box-shadow: var(--prava-shadow-overlay);
+    display: none;
+  }
+  .prava-menubar__content[data-open] { display: block; }
+
+  .prava-menubar__item {
+    @apply flex w-full items-center gap-2 px-3 py-1.5 cursor-pointer border-0;
+    background: transparent;
+    font: inherit;
+    font-size: var(--prava-font-size-3);
+    color: var(--prava-color-text);
+    white-space: nowrap;
+    text-align: start;
+  }
+  @media (hover: hover) {
+    .prava-menubar__item:not(:disabled):hover {
+      background: var(--prava-color-surface-hover);
+    }
+  }
+  .prava-menubar__item:disabled { @apply cursor-not-allowed opacity-50; }
+  .prava-menubar__item:focus { background: var(--prava-color-surface-hover); outline: none; }
+
+  .prava-menubar__checkbox-item { justify-content: start; }
+  .prava-menubar__check-icon { @apply inline-flex w-4 justify-center; color: var(--prava-color-primary-text); }
+
+  .prava-menubar__separator {
+    @apply my-1 mx-0 border-0;
+    border-block-end: var(--prava-stroke) solid var(--prava-color-border);
+  }
+
+  .prava-menubar__shortcut {
+    @apply ms-auto text-(--prava-color-text-muted);
+    font-size: var(--prava-font-size-2);
+  }
+}

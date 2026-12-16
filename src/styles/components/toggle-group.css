@@ -1,0 +1,26 @@
+@reference 'tailwindcss';
+
+@layer prava.components {
+  .prava-toggle-group {
+    @apply inline-flex items-center;
+    gap: 0;
+  }
+
+  .prava-toggle-group[data-variant="outline"] .prava-toggle-group__item {
+    border-radius: 0;
+    border-inline-end-width: 0;
+  }
+  .prava-toggle-group[data-variant="outline"] .prava-toggle-group__item:first-child {
+    border-start-start-radius: var(--prava-radius-control);
+    border-end-start-radius: var(--prava-radius-control);
+  }
+  .prava-toggle-group[data-variant="outline"] .prava-toggle-group__item:last-child {
+    border-start-end-radius: var(--prava-radius-control);
+    border-end-end-radius: var(--prava-radius-control);
+    border-inline-end-width: var(--prava-stroke);
+  }
+
+  .prava-toggle-group[data-variant="ghost"] .prava-toggle-group__item {
+    border-radius: var(--prava-radius-control);
+  }
+}

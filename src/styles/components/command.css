@@ -1,0 +1,102 @@
+@reference 'tailwindcss';
+
+@layer prava.components {
+  .prava-command {
+    @apply border-0 p-0 m-auto;
+    max-width: min(36rem, calc(100vw - 2rem));
+    width: 100%;
+    border-radius: var(--prava-radius-card);
+    background: var(--prava-color-surface);
+    box-shadow: var(--prava-shadow-overlay);
+    overflow: hidden;
+    animation: prava-dialog-in var(--prava-duration-normal) var(--prava-ease-standard);
+  }
+
+  .prava-command::backdrop {
+    background: var(--prava-color-scrim);
+    animation: prava-backdrop-in var(--prava-duration-normal) var(--prava-ease-standard);
+  }
+
+  .prava-command[data-leaving] {
+    animation: prava-dialog-out var(--prava-duration-fast) var(--prava-ease-standard) forwards;
+  }
+  .prava-command[data-leaving]::backdrop {
+    animation: prava-backdrop-out var(--prava-duration-fast) var(--prava-ease-standard) forwards;
+  }
+
+  .prava-command__panel {
+    @apply flex flex-col;
+    max-height: min(28rem, 80dvh);
+  }
+
+  /* Search bar */
+  .prava-command__search {
+    @apply flex items-center gap-2 px-4 py-3;
+    border-block-end: var(--prava-stroke) solid var(--prava-color-border);
+  }
+  .prava-command__search-icon {
+    @apply flex-none text-(--prava-color-text-muted);
+  }
+  .prava-command__input {
+    @apply flex-1 border-0 bg-transparent outline-none text-(--prava-color-text);
+    font: inherit;
+    font-size: var(--prava-font-size-3);
+  }
+  .prava-command__input::placeholder { color: var(--prava-color-text-muted); }
+  .prava-command__clear {
+    @apply cursor-pointer border-0 bg-transparent p-0;
+    color: var(--prava-color-text-muted);
+    font-size: var(--prava-font-size-2);
+  }
+
+  /* List */
+  .prava-command__list {
+    @apply overflow-y-auto py-1;
+    max-height: 100%;
+    scrollbar-width: thin;
+    scrollbar-color: var(--prava-color-border) transparent;
+  }
+
+  .prava-command__empty {
+    @apply px-4 py-8 text-center text-(--prava-color-text-muted);
+    font-size: var(--prava-font-size-3);
+  }
+
+  .prava-command__group-heading {
+    @apply px-4 py-1;
+    color: var(--prava-color-text-muted);
+    font-size: var(--prava-font-size-2);
+    font-weight: var(--prava-font-weight-medium);
+  }
+
+  .prava-command__item {
+    @apply flex items-center gap-2 px-4 py-2 cursor-pointer select-none;
+    font-size: var(--prava-font-size-3);
+    color: var(--prava-color-text);
+    border-radius: var(--prava-radius-sm);
+    transition: background-color var(--prava-duration-fast) var(--prava-ease-standard);
+  }
+  @media (hover: hover) {
+    .prava-command__item:not([data-disabled]):hover {
+      background: var(--prava-color-surface-hover);
+    }
+  }
+  .prava-command__item:focus {
+    background: var(--prava-color-surface-hover);
+    outline: none;
+  }
+  .prava-command__item[data-disabled] {
+    @apply cursor-not-allowed opacity-50;
+  }
+
+  .prava-command__separator {
+    @apply my-1 mx-0 border-0;
+    border-block-end: var(--prava-stroke) solid var(--prava-color-border);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .prava-command,
+    .prava-command::backdrop,
+    .prava-command__item { animation: none; transition: none; }
+  }
+}

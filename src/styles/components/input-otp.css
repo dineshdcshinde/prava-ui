@@ -1,0 +1,53 @@
+@reference 'tailwindcss';
+
+@layer prava.components {
+  .prava-input-otp {
+    @apply inline-flex flex-wrap items-center gap-2;
+  }
+
+  .prava-input-otp__slot {
+    @apply box-border;
+    width: 2.75rem;
+    height: 3rem;
+    text-align: center;
+    font-size: var(--prava-font-size-5);
+    font-weight: var(--prava-font-weight-semibold);
+    line-height: 1;
+    color: var(--prava-color-text);
+    background: var(--prava-color-surface);
+    border: var(--prava-stroke) solid var(--prava-color-border);
+    border-radius: var(--prava-radius-control);
+    outline: var(--prava-stroke) solid transparent;
+    outline-offset: 2px;
+    transition: border-color var(--prava-duration-fast) var(--prava-ease-standard);
+    caret-color: var(--prava-color-primary);
+  }
+
+  .prava-input-otp__slot:focus {
+    border-color: var(--prava-color-primary);
+    outline-color: var(--prava-color-focus);
+  }
+
+  .prava-input-otp[data-invalid] .prava-input-otp__slot {
+    border-color: var(--prava-color-danger);
+  }
+
+  .prava-input-otp[data-disabled] .prava-input-otp__slot {
+    @apply cursor-not-allowed opacity-50;
+  }
+
+  .prava-input-otp__error {
+    @apply w-full m-0;
+    color: var(--prava-color-danger);
+    font-size: var(--prava-font-size-2);
+  }
+
+  /* RTL: slots stay in their natural LTR order (OTP codes are always LTR) */
+  [dir="rtl"] .prava-input-otp {
+    direction: ltr;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .prava-input-otp__slot { transition: none; }
+  }
+}

@@ -1,0 +1,46 @@
+@reference 'tailwindcss';
+
+@layer prava.components {
+  .prava-scroll-area {
+    overflow: hidden;
+    position: relative;
+  }
+
+  .prava-scroll-area[data-orientation="vertical"] {
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  .prava-scroll-area[data-orientation="horizontal"] {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .prava-scroll-area[data-orientation="both"] {
+    overflow: auto;
+  }
+
+  /* Firefox thin scrollbar */
+  .prava-scroll-area {
+    scrollbar-width: thin;
+    scrollbar-color: var(--prava-color-border) transparent;
+  }
+
+  /* WebKit custom scrollbar */
+  .prava-scroll-area::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .prava-scroll-area::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .prava-scroll-area::-webkit-scrollbar-thumb {
+    background: var(--prava-color-border);
+    border-radius: var(--prava-radius-full, 9999px);
+  }
+  @media (hover: hover) {
+    .prava-scroll-area::-webkit-scrollbar-thumb:hover {
+      background: var(--prava-color-border-strong);
+    }
+  }
+
+  /* RTL: vertical scrollbar on the left side is handled by the browser when dir=rtl */
+}
